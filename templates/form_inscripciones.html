@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>{% if inscripcion %}Editar Inscripción{% else %}Nueva Inscripción{% endif %}</h2>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="curso_id" class="form-label">Curso</label>
+                <select class="form-select" id="curso_id" name="curso_id" required>
+                    <option value="">-- Seleccione --</option>
+                    {% for curso in cursos %}
+                    <option value="{{ curso.id }}" {% if inscripcion and inscripcion.curso_id == curso.id %} selected {% endif %}>
+                        {{ curso.descripcion }}
+                        ({{ curso.horas }} horas)
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="estudiante_id" class="form-label">Estudiante</label>
+                <select class="form-select" id="estudiante_id" name="estudiante_id" required>
+                    <option value="">-- Seleccione --</option>
+                    {% for estudiante in estudiantes %}
+                    <option value="{{ estudiante.id }}"{% if inscripcion and inscripcion.estudiante_id == estudiante.id %}selected{% endif %}>
+                        {{ estudiante.nombre }}
+                        {{ estudiante.apellidos }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="fecha" class="form-label">Fecha de Inscripción</label>
+                <input type="date" class="form-control" id="fecha" name="fecha" value="{{ inscripcion.fecha if inscripcion else '' }}" required>
+            </div>
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{{ url_for('inscripciones') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
